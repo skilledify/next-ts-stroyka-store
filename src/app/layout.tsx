@@ -1,0 +1,33 @@
+import type { Metadata } from "next";
+import "./globals.css";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+
+export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://stroykastore.vercel.app"),
+  title: {
+    default: "СтройкаСтор — интернет-магазин строительных материалов",
+    template: "%s — СтройкаСтор",
+  },
+  description:
+    "Интернет-магазин строительных материалов и товаров для ремонта. Более 5000 товаров, быстрая доставка, выгодные цены.",
+  keywords: ["стройка", "строительные материалы", "ремонт", "интернет-магазин"],
+  openGraph: {
+    title: "СтройкаСтор — интернет-магазин строительных материалов",
+    description: "Всё для ремонта и стройки в одном месте",
+    type: "website",
+    locale: "ru_RU",
+  },
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  return (
+    <html lang="ru">
+      <body className="flex min-h-screen flex-col">
+        <Header />
+        {children}
+        <Footer />
+      </body>
+    </html>
+  );
+}

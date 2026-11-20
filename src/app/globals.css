@@ -1,0 +1,182 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Manrope";
+  src: url("/fonts/Manrope-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Manrope";
+  src: url("/fonts/Manrope-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Manrope";
+  src: url("/fonts/Manrope-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Manrope";
+  src: url("/fonts/Manrope-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+
+  --color-ink: #2f323a;
+  --color-ink-soft: #454950;
+  --color-muted: #8b8d92;
+  --color-line: #d1d1d3;
+  --color-surface: #f6f6f6;
+  --color-brand: #fcec41;
+  --color-brand-dark: #fbe303;
+  --color-success: #3aa76d;
+  --color-danger: #e04b4b;
+
+  --breakpoint-container: 1204px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background: #fff;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: #171b24;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  ::selection {
+    background: var(--color-brand);
+    color: #171b24;
+  }
+  input,
+  textarea,
+  button,
+  select {
+    font-family: inherit;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-[1204px] px-[22px];
+  }
+  .btn,
+  .btn-primary,
+  .btn-outline,
+  .btn-dark {
+    @apply inline-flex items-center justify-center gap-2 rounded-[4px] px-5 py-3 text-sm font-semibold transition-colors duration-200 cursor-pointer select-none;
+  }
+  .btn-primary {
+    @apply bg-brand text-[#171b24] hover:bg-brand-dark;
+  }
+  .btn-outline {
+    @apply border border-line bg-white text-ink hover:border-ink;
+  }
+  .btn-dark {
+    @apply bg-ink text-white hover:bg-[#171b24];
+  }
+  .page-title {
+    @apply text-[32px] leading-tight font-bold md:text-[40px];
+  }
+  .section-title {
+    @apply text-[26px] font-bold md:text-[32px];
+  }
+  .card {
+    @apply rounded-[4px] border border-line bg-white;
+  }
+  .input {
+    @apply w-full rounded-[4px] border border-line bg-white px-4 py-3 text-sm outline-none transition-colors placeholder:text-muted focus:border-ink;
+  }
+  .label {
+    @apply mb-2 block text-sm font-medium text-ink-soft;
+  }
+  .link {
+    @apply text-ink-soft transition-colors hover:text-ink;
+  }
+}
+
+@utility line-clamp-3-custom {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Swiper overrides */
+.swiper-button-next,
+.swiper-button-prev {
+  color: var(--color-ink) !important;
+  width: 40px !important;
+  height: 40px !important;
+  border: 1px solid var(--color-line);
+  border-radius: 4px;
+  background: #fff;
+  transition: background 0.2s;
+}
+.swiper-button-next:hover,
+.swiper-button-prev:hover {
+  background: var(--color-brand);
+}
+.swiper-button-next::after,
+.swiper-button-prev::after {
+  font-size: 16px !important;
+  font-weight: 700;
+}
+.swiper-pagination-bullet {
+  width: 8px !important;
+  height: 8px !important;
+  background: var(--color-ink) !important;
+  opacity: 0.25 !important;
+}
+.swiper-pagination-bullet-active {
+  opacity: 1 !important;
+  background: var(--color-brand-dark) !important;
+}
+
+/* Range slider */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--color-line);
+  outline: none;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--color-brand-dark);
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 1px var(--color-line);
+  cursor: pointer;
+}
+input[type="range"]::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--color-brand-dark);
+  border: 2px solid #fff;
+  cursor: pointer;
+}
