@@ -23,7 +23,6 @@ export default function ProductCard({ product, className }: { product: Product; 
     <article className={cn("group relative flex flex-col rounded border border-line bg-white transition-shadow hover:shadow-lg", className)}>
       <div className="relative aspect-square overflow-hidden bg-white p-3">
         <Link href={`/product/${product.slug}`}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={product.image}
             alt={product.name}

@@ -98,7 +98,6 @@ export default function Header() {
           </button>
 
           <Link href="/" className="shrink-0">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/images/logo.svg" alt="Стройка" className="h-9 w-auto" />
           </Link>
 
@@ -195,7 +194,6 @@ export default function Header() {
           <div className="absolute inset-y-0 left-0 flex w-[300px] max-w-[85vw] flex-col bg-white">
             <div className="flex items-center justify-between border-b border-line p-4">
               <Link href="/" onClick={() => setMenuOpen(false)}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src="/images/logo.svg" alt="Стройка" className="h-8" />
               </Link>
               <button aria-label=" Закрыть" onClick={() => setMenuOpen(false)}>

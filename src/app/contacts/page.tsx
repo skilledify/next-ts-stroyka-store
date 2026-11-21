@@ -21,7 +21,6 @@ export default function ContactsPage() {
       </div>
 
       <section className="relative h-[320px] overflow-hidden bg-surface md:h-[420px]">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/images/temp/contacts-page/map.webp" alt="Карта" className="size-full object-cover" />
         <div className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-full flex-col items-center">
           <div className="rounded bg-brand px-3 py-1.5 text-xs font-bold shadow-lg">СтройкаСтор</div>

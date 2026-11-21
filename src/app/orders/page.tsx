@@ -32,7 +32,6 @@ export default function OrdersPage() {
                 <div className="divide-y divide-line px-5">
                   {order.items.map((item, i) => (
                     <div key={i} className="flex items-center gap-4 py-3">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img src={item.image} alt="" className="size-14 object-contain" />
                       <div className="min-w-0 flex-1">
                         <p className="truncate text-sm font-medium">{item.name}</p>

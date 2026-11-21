@@ -20,7 +20,6 @@ export default function Footer() {
         <div className="flex flex-col gap-10 md:flex-row md:justify-between">
           <div>
             <Link href="/" aria-label="Логотип">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/images/logo-white.svg" alt="Стройка" className="h-10 w-auto" />
             </Link>
             <address className="mt-6 not-italic text-sm text-white/70">
@@ -47,7 +46,6 @@ export default function Footer() {
           <p>© СтройкаСтор</p>
           <div className="flex items-center gap-4">
             {["visa", "mastercard", "maestro", "mir"].map((name) => (
-              // eslint-disable-next-line @next/next/no-img-element
               <img key={name} src={`/images/icons/${name}.webp`} alt={name} className="h-6 w-auto opacity-80" />
             ))}
           </div>

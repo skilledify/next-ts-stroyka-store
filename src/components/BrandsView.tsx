@@ -40,7 +40,6 @@ export default function BrandsView() {
             href={`/category/building-materials?brand=${brand.slug}`}
             className="flex flex-col items-center gap-4 rounded border border-line bg-white p-6 text-center transition-shadow hover:shadow-md"
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={brand.logo} alt={brand.name} className="h-14 object-contain grayscale transition-all hover:grayscale-0" />
             <div>
               <p className="font-semibold">{brand.name}</p>

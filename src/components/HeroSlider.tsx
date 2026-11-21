@@ -28,7 +28,6 @@ export default function HeroSlider() {
           {heroSlides.map((slide, i) => (
             <SwiperSlide key={i}>
               <div className="relative size-full">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={slide.image} alt="" className="absolute inset-0 size-full object-cover" />
                 <div className="container-page relative flex size-full items-center">
                   <div className="max-w-[520px] py-10">

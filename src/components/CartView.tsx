@@ -50,7 +50,6 @@ export default function CartView() {
                 {items.map((item) => (
                   <div key={item.product.id} className="flex gap-4 rounded border border-line bg-white p-3 sm:p-4">
                     <Link href={`/product/${item.product.slug}`} className="shrink-0">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img src={item.product.image} alt={item.product.name} className="size-20 object-contain sm:size-24" />
                     </Link>
                     <div className="flex min-w-0 flex-1 flex-col">

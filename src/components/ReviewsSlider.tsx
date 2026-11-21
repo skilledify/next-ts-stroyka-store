@@ -30,7 +30,6 @@ export default function ReviewsSlider() {
                   <Rating value={review.rating} />
                   <p className="mt-3 flex-1 text-sm leading-relaxed text-ink-soft">{review.text}</p>
                   <div className="mt-5 flex items-center gap-3 border-t border-line pt-4">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={review.avatar} alt="" className="size-10 rounded-full object-cover" />
                     <div>
                       <div className="text-sm font-semibold">{review.name}</div>

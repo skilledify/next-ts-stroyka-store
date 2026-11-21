@@ -56,7 +56,6 @@ export default function HomePage() {
       <ReviewsSlider />
 
       <section className="relative overflow-hidden py-12 md:py-16">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/images/index/about-us-bg.webp" alt="" className="absolute inset-0 size-full object-cover opacity-10" />
         <div className="container-page relative">
           <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">

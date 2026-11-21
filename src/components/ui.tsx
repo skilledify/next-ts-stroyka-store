@@ -34,7 +34,6 @@ export function PageHero({
   return (
     <section className="relative overflow-hidden bg-surface">
       {image && (
-        // eslint-disable-next-line @next/next/no-img-element
         <img src={image} alt="" className="absolute inset-0 size-full object-cover object-center opacity-30" />
       )}
       <div className="container-page relative py-8 md:py-12">

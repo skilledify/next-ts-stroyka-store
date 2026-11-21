@@ -16,7 +16,6 @@ export function CategoryGrid({ limit, showHeading = true }: { limit?: number; sh
               className="group flex flex-col overflow-hidden rounded border border-line bg-white transition-shadow hover:shadow-md"
             >
               <div className="flex aspect-[4/3] items-center justify-center overflow-hidden bg-surface p-4">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={cat.image}
                   alt={cat.name}
@@ -49,7 +48,6 @@ export function BrandGrid({ limit, showHeading = true }: { limit?: number; showH
               href={`/category/building-materials?brand=${brand.slug}`}
               className="flex aspect-[3/2] items-center justify-center rounded border border-line bg-white p-4 transition-all hover:border-brand-dark hover:shadow-md"
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={brand.logo} alt={brand.name} className="max-h-12 max-w-full object-contain grayscale transition-all hover:grayscale-0" loading="lazy" />
             </Link>
           ))}

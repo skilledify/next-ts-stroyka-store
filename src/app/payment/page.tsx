@@ -36,7 +36,6 @@ export default function PaymentPage() {
             </p>
             <div className="flex flex-wrap items-center gap-4">
               {payments.map((p) => (
-                // eslint-disable-next-line @next/next/no-img-element
                 <img key={p.name} src={p.image} alt={p.name} className="h-8 w-auto" />
               ))}
             </div>

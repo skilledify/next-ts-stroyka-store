@@ -31,7 +31,6 @@ export default function ProductGallery({ product }: { product: Product }) {
       >
         {images.map((src, i) => (
           <SwiperSlide key={i} className="flex aspect-square items-center justify-center p-6">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={src} alt={`${product.name} — фото ${i + 1}`} className="size-full object-contain" />
           </SwiperSlide>
         ))}
@@ -47,7 +46,6 @@ export default function ProductGallery({ product }: { product: Product }) {
       >
         {images.map((src, i) => (
           <SwiperSlide key={i} className="cursor-pointer rounded border border-line bg-white p-2 opacity-50 swiper-slide-thumb-active:opacity-100">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={src} alt="" className="aspect-square w-full object-contain" />
           </SwiperSlide>
         ))}
