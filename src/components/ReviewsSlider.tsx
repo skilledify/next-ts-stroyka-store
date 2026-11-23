@@ -2,44 +2,80 @@
 
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation } from "swiper/modules";
-import { Quote } from "lucide-react";
-import { reviews } from "@/lib/data";
-import { Rating, SectionHeading } from "./ui";
-
-import "swiper/css";
-import "swiper/css/navigation";
+import LegacyPicture from "@/components/LegacyPicture";
+import { legacyReviews } from "@/lib/legacy-data";
 
 export default function ReviewsSlider() {
   return (
-    <section className="bg-surface py-10 md:py-14">
-      <div className="container-page">
-        <SectionHeading title="Отзывы покупателей" />
-        <div className="relative px-1">
-          <Swiper
-            modules={[Navigation]}
-            navigation
-            spaceBetween={16}
-            slidesPerView={1}
-            breakpoints={{ 640: { slidesPerView: 2 }, 1024: { slidesPerView: 3 } }}
-            className="!pb-12"
-          >
-            {reviews.map((review) => (
-              <SwiperSlide key={review.id} className="h-auto">
-                <div className="flex h-full flex-col rounded border border-line bg-white p-5">
-                  <Quote className="mb-3 size-7 text-brand-dark" />
-                  <Rating value={review.rating} />
-                  <p className="mt-3 flex-1 text-sm leading-relaxed text-ink-soft">{review.text}</p>
-                  <div className="mt-5 flex items-center gap-3 border-t border-line pt-4">
-                    <img src={review.avatar} alt="" className="size-10 rounded-full object-cover" />
-                    <div>
-                      <div className="text-sm font-semibold">{review.name}</div>
-                      <div className="text-xs text-muted">{review.date}</div>
+    <section className="reviews">
+      <div className="reviews__wrapper">
+        <div className="container">
+          <div className="reviews__title-block title-block">
+            <h2 className="reviews__title main-title">Отзывы</h2>
+            <div
+              className="title-block__slider-arrows dynamic-transfer"
+              data-dt="reviews-slider,after,600,max"
+            >
+              <button
+                type="button"
+                className="reviews-slider__prev slide-prev"
+                aria-label="Предыдущий отзыв"
+              >
+                <svg>
+                  <use href="/images/icons/icons.svg#arrow-left24" />
+                </svg>
+              </button>
+              <button
+                type="button"
+                className="reviews-slider__next slide-next"
+                aria-label="Следующий отзыв"
+              >
+                <svg>
+                  <use href="/images/icons/icons.svg#arrow-right24" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div className="outside-container">
+          <div className="reviews__bounding-block">
+            <div className="container">
+              <Swiper
+                modules={[Navigation]}
+                className="reviews-slider"
+                wrapperClass="reviews-slider__wrapper"
+                slidesPerView={1}
+                slidesPerGroup={1}
+                watchOverflow
+                spaceBetween={16}
+                speed={500}
+                navigation={{
+                  prevEl: ".reviews-slider__prev",
+                  nextEl: ".reviews-slider__next",
+                }}
+                breakpoints={{
+                  360: { slidesPerView: 1 },
+                  768: { slidesPerView: 1.5 },
+                  1024: { slidesPerView: 2 },
+                  1204: { slidesPerView: 3 },
+                }}
+              >
+                {legacyReviews.map((review, index) => (
+                  <SwiperSlide key={index} className="reviews-slider__slide reviews-item">
+                    <div className="reviews-item__header">
+                      <LegacyPicture src={review.avatar} alt="" imgClassName="reviews-item__avatar" />
+                      <h6 className="reviews-item__name">{review.name}</h6>
                     </div>
-                  </div>
-                </div>
-              </SwiperSlide>
-            ))}
-          </Swiper>
+                    <div className="reviews-item__text">
+                      <p>{review.text}</p>
+                    </div>
+                    <div className="reviews-item__footer">{review.date}</div>
+                  </SwiperSlide>
+                ))}
+              </Swiper>
+            </div>
+          </div>
         </div>
       </div>
     </section>

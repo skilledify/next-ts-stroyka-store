@@ -23,5 +23,9 @@ export default async function CategoryPage({ params, searchParams }: Props) {
   const category = getCategory(slug);
   if (!category) notFound();
 
-  return <CategoryView category={category} initialBrand={brand} query={q} />;
+  return (
+    <main className="main category-page">
+      <CategoryView category={category} initialBrand={brand} query={q} />
+    </main>
+  );
 }

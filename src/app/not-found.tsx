@@ -2,13 +2,21 @@ import Link from "next/link";
 
 export default function NotFound() {
   return (
-    <main className="container-page flex flex-1 flex-col items-center justify-center py-20 text-center">
-      <p className="text-[120px] font-bold leading-none text-brand/50 md:text-[180px]">404</p>
-      <h1 className="-mt-6 text-2xl font-bold md:text-3xl">Страница не найдена</h1>
-      <p className="mt-4 max-w-md text-ink-soft">
-        Кажется, вы забрели не туда. Скорее всего, страница была перемещена или удалена.
-      </p>
-      <Link href="/" className="btn-primary mt-8">На главную</Link>
+    <main className="main message-page">
+      <section className="message-section">
+        <div className="container">
+          <div className="message-section__inner st-block">
+            <div className="message-section__info">
+              <h1 className="message-section__main-title">404</h1>
+              <h2 className="message-section__title">Страница не найдена</h2>
+              <p className="message-section__text">Неправильно набран адрес или такая страница больше не существует</p>
+              <Link href="/" className="message-section__link main-btn main-btn--yellow">
+                Перейти на главную
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
   );
 }

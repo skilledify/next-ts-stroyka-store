@@ -1,22 +1,24 @@
-import Link from "next/link";
-import { ChevronRight, Star } from "lucide-react";
-import { cn } from "@/lib/utils";
+"use client";
 
-export function Breadcrumbs({ items }: { items: { label: string; href?: string }[] }) {
+import Link from "next/link";
+import { useState } from "react";
+import { cn } from "@/lib/utils";
+import { legacySrc } from "./LegacyPicture";
+
+type Crumb = { label: string; href?: string };
+
+export function Breadcrumbs({ items, className }: { items: Crumb[]; className?: string }) {
   return (
-    <nav aria-label="Навигация" className="flex flex-wrap items-center gap-1.5 py-4 text-xs text-muted">
-      <Link href="/" className="hover:text-ink">Главная</Link>
-      {items.map((item, i) => (
-        <span key={i} className="flex items-center gap-1.5">
-          <ChevronRight className="size-3" />
-          {item.href ? (
-            <Link href={item.href} className="hover:text-ink">{item.label}</Link>
-          ) : (
-            <span className="text-ink-soft">{item.label}</span>
-          )}
-        </span>
+    <ul className={cn("broadcrumbs", className)}>
+      <li>
+        <Link href="/">Главная</Link>
+      </li>
+      {items.map((item, index) => (
+        <li key={`${item.label}-${index}`}>
+          {item.href ? <Link href={item.href}>{item.label}</Link> : item.label}
+        </li>
       ))}
-    </nav>
+    </ul>
   );
 }
 
@@ -28,18 +30,26 @@ export function PageHero({
 }: {
   title: string;
   image?: string;
-  breadcrumbs?: { label: string; href?: string }[];
+  breadcrumbs?: Crumb[];
   subtitle?: string;
 }) {
   return (
-    <section className="relative overflow-hidden bg-surface">
-      {image && (
-        <img src={image} alt="" className="absolute inset-0 size-full object-cover object-center opacity-30" />
-      )}
-      <div className="container-page relative py-8 md:py-12">
-        <Breadcrumbs items={breadcrumbs} />
-        <h1 className="page-title">{title}</h1>
-        {subtitle && <p className="mt-2 max-w-2xl text-sm text-ink-soft md:text-base">{subtitle}</p>}
+    <section className="page-hero st-block">
+      <div className="large-container">
+        <div
+          className="page-hero__inner"
+          style={image ? { backgroundImage: `url('${legacySrc(image)}')` } : undefined}
+        >
+          <div className="container">
+            <div className="page-hero__body">
+              {breadcrumbs.length > 0 && (
+                <Breadcrumbs items={breadcrumbs} className="page-hero__broadcrumbs" />
+              )}
+              <h1 className="page-hero__title hero-title">{title}</h1>
+              {subtitle && <p className="page-hero__descr">{subtitle}</p>}
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );
@@ -57,11 +67,14 @@ export function SectionHeading({
   className?: string;
 }) {
   return (
-    <div className={cn("mb-6 flex items-end justify-between gap-4", className)}>
-      <h2 className="section-title">{title}</h2>
+    <div className={cn("title-block", className)}>
+      <h2 className="title-block__title main-title">{title}</h2>
       {href && (
-        <Link href={href} className="shrink-0 text-sm font-medium text-ink-soft transition-colors hover:text-ink">
-          {linkLabel} →
+        <Link href={href} className="title-block__more-btn main-btn main-btn--right-icon">
+          <span>{linkLabel}</span>
+          <svg>
+            <use href="/images/icons/icons.svg#chevron-right24" />
+          </svg>
         </Link>
       )}
     </div>
@@ -69,18 +82,30 @@ export function SectionHeading({
 }
 
 export function Rating({ value, count, className }: { value: number; count?: number; className?: string }) {
+  const filled = Math.round(value);
   return (
-    <div className={cn("flex items-center gap-1 text-xs", className)}>
-      <div className="flex gap-0.5">
-        {[1, 2, 3, 4, 5].map((n) => (
-          <Star
-            key={n}
-            className={cn("size-3.5", n <= Math.round(value) ? "fill-brand-dark text-brand-dark" : "fill-line text-line")}
-          />
+    <div className={cn("rating", className)} style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
+      <span style={{ display: "inline-flex", gap: 2 }} aria-hidden="true">
+        {[1, 2, 3, 4, 5].map((star) => (
+          <svg
+            key={star}
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill={star <= filled ? "#FBE303" : "#D1D1D3"}
+          >
+            <path d="M12 2.6l2.83 5.74 6.34.92-4.59 4.47 1.08 6.31L12 17.25l-5.66 2.79 1.08-6.31L2.83 9.26l6.34-.92L12 2.6z" />
+          </svg>
         ))}
-      </div>
-      <span className="font-semibold text-ink-soft">{value.toFixed(1)}</span>
-      {count !== undefined && <span className="text-muted">({count})</span>}
+      </span>
+      <span className="rating__value" style={{ fontWeight: 500 }}>
+        {value.toFixed(1)}
+      </span>
+      {count !== undefined && (
+        <span className="rating__count" style={{ color: "#8B8D92" }}>
+          ({count})
+        </span>
+      )}
     </div>
   );
 }
@@ -97,48 +122,68 @@ export function QuantityStepper({
   max?: number;
 }) {
   return (
-    <div className="inline-flex items-center rounded border border-line">
-      <button
-        type="button"
-        onClick={() => onChange(Math.max(min, value - 1))}
-        className="flex size-10 items-center justify-center text-xl text-ink-soft hover:bg-surface"
-        aria-label="Уменьшить"
-      >
-        −
-      </button>
+    <div className="num-input">
       <input
         type="number"
-        value={value}
+        className="num-input-area"
         min={min}
         max={max}
-        onChange={(e) => onChange(Math.max(min, Math.min(max, Number(e.target.value) || min)))}
-        className="w-12 border-x border-line py-2 text-center text-sm outline-none"
+        value={value}
+        onChange={(event) =>
+          onChange(Math.max(min, Math.min(max, Number(event.target.value) || min)))
+        }
         aria-label="Количество"
       />
       <button
         type="button"
+        className="num-input-btn-up main-btn"
         onClick={() => onChange(Math.min(max, value + 1))}
-        className="flex size-10 items-center justify-center text-xl text-ink-soft hover:bg-surface"
-        aria-label="Увеличить"
+        aria-label="Увеличить количество"
       >
         +
+      </button>
+      <button
+        type="button"
+        className="num-input-btn-down main-btn"
+        onClick={() => onChange(Math.max(min, value - 1))}
+        aria-label="Уменьшить количество"
+      >
+        -
       </button>
     </div>
   );
 }
 
 export function Accordion({ items }: { items: { title: string; content: string }[] }) {
+  const [opened, setOpened] = useState<number | null>(0);
+
   return (
-    <div className="divide-y divide-line rounded border border-line">
-      {items.map((item, i) => (
-        <details key={i} className="group">
-          <summary className="flex cursor-pointer list-none items-center justify-between px-5 py-4 font-semibold marker:hidden">
-            {item.title}
-            <span className="text-xl transition-transform group-open:rotate-45">+</span>
-          </summary>
-          <div className="px-5 pb-5 text-sm leading-relaxed text-ink-soft">{item.content}</div>
-        </details>
-      ))}
+    <div className="delivery-spoller__body js-spoller" data-accordion>
+      {items.map((item, index) => {
+        const active = opened === index;
+        return (
+          <div className="delivery-spoller__item" key={`${item.title}-${index}`}>
+            <button
+              type="button"
+              className={cn("delivery-spoller__btn js-spoller-btn", active && "_active")}
+              onClick={() => setOpened(active ? null : index)}
+              aria-expanded={active}
+            >
+              {item.title}
+            </button>
+            <div
+              className={cn("delivery-spoller__area js-spoller-area", active && "_active")}
+              style={{ height: active ? "auto" : 0 }}
+            >
+              <div className="delivery-spoller__area-inner js-spoller-area-inner">
+                {item.content.split("\n\n").map((paragraph, paragraphIndex) => (
+                  <p key={paragraphIndex}>{paragraph}</p>
+                ))}
+              </div>
+            </div>
+          </div>
+        );
+      })}
     </div>
   );
 }

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "./legacy.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
@@ -22,11 +23,13 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="ru">
-      <body className="flex min-h-screen flex-col">
-        <Header />
-        {children}
-        <Footer />
+    <html lang="ru" className="webp">
+      <body>
+        <div className="wrapper">
+          <Header />
+          {children}
+          <Footer />
+        </div>
       </body>
     </html>
   );

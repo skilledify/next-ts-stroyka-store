@@ -1,75 +1,218 @@
-import Link from "next/link";
-import { ArrowRight, ShieldCheck, Truck, BadgePercent, Headphones } from "lucide-react";
-import HeroSlider from "@/components/HeroSlider";
-import ProductSlider from "@/components/ProductSlider";
-import ReviewsSlider from "@/components/ReviewsSlider";
-import { CategoryGrid, BrandGrid } from "@/components/CatalogGrid";
-import ProductCard from "@/components/ProductCard";
-import { SectionHeading } from "@/components/ui";
-import { products } from "@/lib/data";
+"use client";
 
-const benefits = [
-  { icon: Truck, title: "Быстрая доставка", text: "Доставим от 1 дня по Москве и области" },
-  { icon: BadgePercent, title: "Выгодные цены", text: "Акции и скидки для постоянных клиентов" },
-  { icon: ShieldCheck, title: "Гарантия качества", text: "Только оригинальная продукция" },
-  { icon: Headphones, title: "Поддержка 24/7", text: "Поможем с выбором в любое время" },
+import Link from "next/link";
+import HeroSlider from "@/components/HeroSlider";
+import ReviewsSlider from "@/components/ReviewsSlider";
+import LegacyPicture from "@/components/LegacyPicture";
+import {
+  legacyPromotions,
+  legacyPopularCategories,
+  legacyPopularProducts,
+  legacyPopularBrands,
+} from "@/lib/legacy-data";
+import type { Product } from "@/lib/types";
+import { useCart } from "@/store/cart";
+
+// Соответствие категорий legacy существующим страницам каталога.
+const legacyCategorySlugs = [
+  "plumbing", // Душевые
+  "building-materials", // Пиломатериалы
+  "floor-coverings", // Линолеум
+  "wall-decoration", // Обои
+  "tools", // Инструменты
+  "building-materials", // Товары для дачи
+  "doors-windows", // Окна
+  "doors-windows", // Двери
+  "plumbing", // Сантехника
+  "paints-varnishes", // Краски
+  "electrical", // Электротовары
+  "wall-decoration", // Интерьер
 ];
 
-export default function HomePage() {
-  const promoProducts = products.filter((p) => p.badge === "sale" || p.oldPrice).slice(0, 4);
+function legacyProduct(index: number, name: string, price: string, image: string, oldPrice?: string): Product {
+  return {
+    id: 1000 + index,
+    slug: `product-${(index % 35) + 1}`,
+    name,
+    category: "building-materials",
+    categoryName: "Строительные материалы",
+    brand: "СтройкаСтор",
+    price: Number(price.replace(/\s/g, "")),
+    oldPrice: oldPrice ? Number(oldPrice.replace(/\s/g, "")) : undefined,
+    rating: 5,
+    reviews: 0,
+    image,
+    unit: "шт.",
+    inStock: true,
+    description: "",
+    specs: [],
+  };
+}
 
+function AddToCartButton({ product, className }: { product: Product; className: string }) {
+  const addItem = useCart((state) => state.addItem);
   return (
-    <main>
+    <button type="button" className={className} onClick={() => addItem(product)}>
+      В корзину
+    </button>
+  );
+}
+
+function MoreButton({ href, label, dataDt }: { href: string; label: string; dataDt: string }) {
+  return (
+    <Link
+      href={href}
+      className="title-block__more-btn main-btn main-btn--right-icon dynamic-transfer"
+      data-dt={dataDt}
+    >
+      <span>{label}</span>
+      <svg>
+        <use href="/images/icons/icons.svg#chevron-right24" />
+      </svg>
+    </Link>
+  );
+}
+
+export default function HomePage() {
+  return (
+    <main className="main">
       <HeroSlider />
 
-      <div className="container-page grid grid-cols-2 gap-4 py-8 lg:grid-cols-4">
-        {benefits.map(({ icon: Icon, title, text }) => (
-          <div key={title} className="flex items-start gap-3">
-            <div className="flex size-11 shrink-0 items-center justify-center rounded bg-brand/30">
-              <Icon className="size-5" />
+      <section className="promotions st-block">
+        <div className="container">
+          <div className="promotions__inner">
+            <div className="promotions__title-block title-block">
+              <h2 className="title-block__title main-title">Акции</h2>
+              <MoreButton href="/catalog" label="Все акции" dataDt="promotions__grid,after,600,max" />
             </div>
-            <div>
-              <p className="text-sm font-semibold">{title}</p>
-              <p className="mt-0.5 text-xs leading-relaxed text-muted">{text}</p>
-            </div>
-          </div>
-        ))}
-      </div>
-
-      <section className="bg-surface py-8 md:py-12">
-        <div className="container-page">
-          <SectionHeading title="Акции и специальные предложения" href="/catalog" linkLabel="Все акции" />
-          <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-            {promoProducts.map((product) => (
-              <ProductCard key={product.id} product={product} />
-            ))}
+            <ul className="promotions__grid">
+              {legacyPromotions.map((promo, index) => (
+                <li className="promotions__item product-promo" key={promo.name}>
+                  <Link href={`/product/product-${index + 1}`} className="product-promo__img-block">
+                    <LegacyPicture
+                      src={promo.image}
+                      alt="изображение продукта"
+                      imgClassName="product-promo__img"
+                    />
+                    <div className="product-promo__label product__label _active" aria-hidden="true">
+                      {promo.label}
+                    </div>
+                  </Link>
+                  <Link href={`/product/product-${index + 1}`} className="product-promo__name three-rows-dots">
+                    {promo.name}
+                  </Link>
+                  <span className="product-promo__price">
+                    <span className="product-promo__actual-price currency">{promo.price}</span>
+                    <span className="product-promo__old-price currency">{promo.oldPrice}</span>
+                  </span>
+                  <AddToCartButton
+                    product={legacyProduct(index, promo.name, promo.price, promo.image, promo.oldPrice)}
+                    className="product-promo__add main-btn main-btn--yellow"
+                  />
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
 
-      <CategoryGrid />
+      <section className="popular-cat st-block">
+        <div className="container">
+          <div className="popular-cat__inner">
+            <div className="popular-cat__title-block title-block">
+              <h2 className="title-block__title main-title">Популярные категории</h2>
+              <MoreButton href="/catalog" label="Все категории" dataDt="popular-cat__grid,after,600,max" />
+            </div>
+            <div className="popular-cat__grid">
+              {legacyPopularCategories.map((category, index) => (
+                <Link
+                  key={category.name}
+                  href={`/category/${legacyCategorySlugs[index]}`}
+                  className="popular-cat__item popular-cat-link"
+                >
+                  <LegacyPicture src={category.image} alt={`${category.name} - фоновое изображение`} />
+                  <p className="popular-cat-link__name">{category.name}</p>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
 
-      <ProductSlider title="Популярные товары" products={products.slice(0, 10)} href="/catalog" className="bg-surface" />
+      <section className="popular-prod st-block">
+        <div className="container">
+          <div className="popular-prod__inner">
+            <div className="popular-prod__title-block title-block">
+              <h2 className="title-block__title main-title">Популярные товары</h2>
+              <MoreButton href="/catalog" label="Все категории" dataDt="popular-prod__grid,after,600,max" />
+            </div>
+            <ul className="popular-prod__grid">
+              {legacyPopularProducts.map((item, index) => (
+                <li className="popular-prod__item product-item" key={item.name}>
+                  <Link href={`/product/product-${index + 1}`} className="product-item__img-block">
+                    <LegacyPicture src={item.image} alt={`Изображение - ${item.name}`} />
+                  </Link>
+                  <Link href={`/product/product-${index + 1}`} className="product-item__name three-rows-dots">
+                    {item.name}
+                  </Link>
+                  <div className="product-item__price currency">{item.price}</div>
+                  <div className="popular-prod__link-block">
+                    <AddToCartButton
+                      product={legacyProduct(100 + index, item.name, item.price, item.image)}
+                      className="popular-prod__link popular-prod__link--full main-btn main-btn--yellow"
+                    />
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
 
-      <BrandGrid limit={12} />
+      <section className="popular-brands st-block">
+        <div className="container">
+          <div className="popular-brands__inner">
+            <div className="popular-brands__title-block title-block">
+              <h2 className="title-block__title main-title">Популярные бренды</h2>
+              <MoreButton href="/brands" label="Все бренды" dataDt="popular-brands__grid,after,600,max" />
+            </div>
+            <div className="popular-brands__grid">
+              {legacyPopularBrands.map((brand) => (
+                <Link key={brand.name} href="/brands" className="popular-brands__item brand-item">
+                  <LegacyPicture src={brand.image} alt={brand.name} />
+                </Link>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
 
       <ReviewsSlider />
 
-      <section className="relative overflow-hidden py-12 md:py-16">
-        <img src="/images/index/about-us-bg.webp" alt="" className="absolute inset-0 size-full object-cover opacity-10" />
-        <div className="container-page relative">
-          <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
-            <div className="max-w-2xl">
-              <h2 className="section-title">СтройкаСтор — всё для вашего ремонта</h2>
-              <p className="mt-4 text-sm leading-relaxed text-ink-soft md:text-base">
-                Мы собрали более 5000 товаров от проверенных производителей: от строительных смесей
-                до отделочных материалов и инструментов. Помогаем профессионалам и частным мастерам
-                строить и ремонтировать с уверенностью.
-              </p>
+      <section className="about-us">
+        <div className="about-us__container">
+          <div className="about-us__inner">
+            <div className="container">
+              <div className="about-us__info-wrapper">
+                <div className="about-us__info">
+                  <h2 className="about-us__title main-title">О компании</h2>
+                  <div className="about-us__text">
+                    <p>
+                      В СтройкаСтор вы всегда можете купить все необходимые товары для ремонта домаи дачи. Хотите
+                      сделать ремонт в квартире? Строите загородный дом? Используйте строительные и отделочные
+                      материалы из нашего каталога.
+                    </p>
+                    <p>
+                      Быстрая доставка строительных товаров по низким ценам сделает ваши покупки более приятными.
+                      Ремонт может стоить дешево, если делать его с нами. Для вас всегда в наличии более 30 000
+                      товаров для строительства по низким ценам каждый день. СтройкаСтор — это широкий
+                      ассортимент товаров для дома и ремонта недорого; Возможность заказать строительные и
+                      отделочные материалы для дома и дачи.
+                    </p>
+                  </div>
+                </div>
+              </div>
             </div>
-            <Link href="/contacts" className="btn-primary shrink-0">
-              Связаться с нами <ArrowRight className="size-4" />
-            </Link>
           </div>
         </div>
       </section>

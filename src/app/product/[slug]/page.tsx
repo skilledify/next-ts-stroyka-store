@@ -1,6 +1,5 @@
 import { notFound } from "next/navigation";
 import ProductDetail from "@/components/ProductDetail";
-import ProductSlider from "@/components/ProductSlider";
 import { Breadcrumbs } from "@/components/ui";
 import { getProduct, products } from "@/lib/data";
 
@@ -21,24 +20,19 @@ export default async function ProductPage({ params }: Props) {
   const product = getProduct(slug);
   if (!product) notFound();
 
-  const related = products.filter((p) => p.category === product.category && p.id !== product.id);
-  const fallback = related.length >= 4 ? related : products.filter((p) => p.id !== product.id).slice(0, 10);
-
   return (
-    <main>
-      <div className="container-page">
+    <main className="main product-page">
+      <div className="container">
         <Breadcrumbs
           items={[
             { label: "Каталог", href: "/catalog" },
             { label: product.categoryName, href: `/category/${product.category}` },
             { label: product.name },
           ]}
+          className="product-page__broadcrumbs"
         />
       </div>
-      <section className="container-page pb-10">
-        <ProductDetail product={product} />
-      </section>
-      <ProductSlider title="Похожие товары" products={fallback} href={`/category/${product.category}`} className="bg-surface" />
+      <ProductDetail product={product} />
     </main>
   );
 }

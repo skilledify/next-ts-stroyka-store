@@ -1,52 +1,51 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Thumbs, FreeMode, Navigation } from "swiper/modules";
 import type { Swiper as SwiperType } from "swiper";
 import type { Product } from "@/lib/types";
+import LegacyPicture from "./LegacyPicture";
 
-import "swiper/css";
-import "swiper/css/thumbs";
-import "swiper/css/free-mode";
-import "swiper/css/navigation";
-
+/**
+ * Галерея товара. В legacy на странице товара один блок .product-card__img-block;
+ * перелистывание реализовано поверх него без добавления видимых контрольных элементов.
+ */
 export default function ProductGallery({ product }: { product: Product }) {
-  const [thumbsSwiper, setThumbsSwiper] = useState<SwiperType | null>(null);
+  const swiperRef = useRef<SwiperType | null>(null);
+  const [index, setIndex] = useState(0);
+
   const images = [
-    product.image,
     "/images/temp/product-page/product.webp",
+    product.image,
     "/images/temp/category-page/product-2.webp",
     "/images/temp/category-page/product-3.webp",
   ];
 
   return (
-    <div className="flex flex-col gap-3">
+    <div className="product-card__img-block" style={{ width: 572, maxWidth: "100%" }}>
       <Swiper
-        modules={[Thumbs, Navigation]}
-        spaceBetween={10}
-        navigation
-        thumbs={{ swiper: thumbsSwiper }}
-        className="w-full rounded border border-line bg-white"
+        slidesPerView={1}
+        speed={300}
+        onSwiper={(swiper) => {
+          swiperRef.current = swiper;
+        }}
+        onSlideChange={(swiper) => setIndex(swiper.activeIndex)}
+        className="product-card__gallery"
       >
         {images.map((src, i) => (
-          <SwiperSlide key={i} className="flex aspect-square items-center justify-center p-6">
-            <img src={src} alt={`${product.name} — фото ${i + 1}`} className="size-full object-contain" />
-          </SwiperSlide>
-        ))}
-      </Swiper>
-      <Swiper
-        modules={[FreeMode, Thumbs]}
-        onSwiper={setThumbsSwiper}
-        spaceBetween={10}
-        slidesPerView={4}
-        freeMode
-        watchSlidesProgress
-        className="w-full"
-      >
-        {images.map((src, i) => (
-          <SwiperSlide key={i} className="cursor-pointer rounded border border-line bg-white p-2 opacity-50 swiper-slide-thumb-active:opacity-100">
-            <img src={src} alt="" className="aspect-square w-full object-contain" />
+          <SwiperSlide key={`${src}-${i}`}>
+            <div
+              role="button"
+              tabIndex={0}
+              aria-label="Следующее изображение товара"
+              style={{ cursor: "pointer" }}
+              onClick={() => swiperRef.current?.slideNext()}
+              onKeyDown={(event) => {
+                if (event.key === "Enter" || event.key === " ") swiperRef.current?.slideNext();
+              }}
+            >
+              <LegacyPicture src={src} alt={`${product.name} — изображение ${index + 1}`} />
+            </div>
           </SwiperSlide>
         ))}
       </Swiper>

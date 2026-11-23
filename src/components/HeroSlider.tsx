@@ -3,68 +3,96 @@
 import Link from "next/link";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, EffectFade, Navigation, Pagination } from "swiper/modules";
+import LegacyPicture from "@/components/LegacyPicture";
 import { heroSlides } from "@/lib/data";
-
-import "swiper/css";
-import "swiper/css/effect-fade";
-import "swiper/css/navigation";
-import "swiper/css/pagination";
 
 export default function HeroSlider() {
   return (
-    <section className="relative bg-[#e9e9e9]">
-      <div className="relative mx-auto max-w-[1360px]">
+    <section className="hero">
+      <div className="large-container">
         <Swiper
           modules={[Autoplay, EffectFade, Navigation, Pagination]}
+          className="hero__slider hero-slider"
+          wrapperClass="hero-slider__wrapper"
+          slidesPerView={1}
+          slidesPerGroup={1}
+          watchOverflow
+          spaceBetween={0}
+          speed={500}
+          loop
+          autoplay={{ delay: 3000, disableOnInteraction: true }}
           effect="fade"
           fadeEffect={{ crossFade: true }}
-          speed={700}
-          loop
-          autoplay={{ delay: 4000, disableOnInteraction: false }}
-          navigation={{ nextEl: ".hero-next", prevEl: ".hero-prev" }}
-          pagination={{ el: ".hero-pagination", clickable: true }}
-          className="h-[340px] md:h-[440px] lg:h-[500px]"
+          navigation={{ prevEl: ".hero-slider__prev", nextEl: ".hero-slider__next" }}
+          pagination={{ el: ".slider-arrows__dots", type: "bullets", clickable: true }}
         >
-          {heroSlides.map((slide, i) => (
-            <SwiperSlide key={i}>
-              <div className="relative size-full">
-                <img src={slide.image} alt="" className="absolute inset-0 size-full object-cover" />
-                <div className="container-page relative flex size-full items-center">
-                  <div className="max-w-[520px] py-10">
-                    <span className="mb-4 inline-block rounded bg-brand px-3 py-1.5 text-xs font-bold uppercase tracking-wide text-ink">
-                      {slide.badge}
-                    </span>
-                    <h1 className="text-[34px] font-bold leading-[1.1] text-white drop-shadow md:text-[52px]">
-                      {slide.title}
-                    </h1>
-                    <p className="mt-4 max-w-[420px] text-base text-white/90 drop-shadow md:text-lg">
-                      {slide.description}
-                    </p>
-                    <Link href="/catalog" className="btn-primary mt-7">
-                      Подробнее
-                    </Link>
+          {heroSlides.map((slide, index) => {
+            const titleWords = slide.title.split(" ");
+            // В legacy первое описание разбито переводом строки перед «и товары».
+            const [descrFirst, descrRest] = slide.description.split(" и товары");
+            return (
+              <SwiperSlide key={index} className="hero-slider__slide hero-slide">
+                <LegacyPicture
+                  src={slide.image}
+                  alt=""
+                  imgClassName="hero-slide__bg-img"
+                  imgProps={{ loading: "eager" }}
+                />
+                <div className="hero-slide__wrapper">
+                  <div className="container">
+                    <div className="hero-slide__inner">
+                      <p className="hero-slide__title">
+                        {titleWords[0]}
+                        <br />
+                        {titleWords.slice(1).join(" ")}
+                      </p>
+                      <p className="hero-slide__descr">
+                        {descrRest !== undefined ? (
+                          <>
+                            {descrFirst} <br />и товары{descrRest}
+                          </>
+                        ) : (
+                          slide.description
+                        )}
+                      </p>
+                      <div>
+                        <Link href="/catalog" className="hero-slide__btn main-btn main-btn--yellow">
+                          Подробнее
+                        </Link>
+                      </div>
+                    </div>
                   </div>
                 </div>
-              </div>
-            </SwiperSlide>
-          ))}
-        </Swiper>
-      </div>
+              </SwiperSlide>
+            );
+          })}
 
-      <div className="container-page relative">
-        <button
-          aria-label="Предыдущий слайд"
-          className="hero-prev absolute -top-[74px] right-14 z-20 flex size-10 items-center justify-center rounded border border-line bg-white text-lg transition-colors hover:bg-brand max-md:hidden"
-        >
-          ←
-        </button>
-        <button
-          aria-label="Следующий слайд"
-          className="hero-next absolute -top-[74px] right-2 z-20 flex size-10 items-center justify-center rounded border border-line bg-white text-lg transition-colors hover:bg-brand max-md:hidden"
-        >
-          →
-        </button>
-        <div className="hero-pagination absolute -top-8 left-1/2 z-20 flex -translate-x-1/2 gap-2" />
+          <div className="hero-slider__arrows slider-arrows">
+            <div className="container">
+              <div className="slider-arrows__inner">
+                <button
+                  type="button"
+                  className="hero-slider__prev slide-prev"
+                  aria-label="Предыдущий слайд"
+                >
+                  <svg>
+                    <use href="/images/icons/icons.svg#arrow-left24" />
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  className="hero-slider__next slide-next"
+                  aria-label="Следующий слайд"
+                >
+                  <svg>
+                    <use href="/images/icons/icons.svg#arrow-right24" />
+                  </svg>
+                </button>
+                <div className="slider-arrows__dots" />
+              </div>
+            </div>
+          </div>
+        </Swiper>
       </div>
     </section>
   );
