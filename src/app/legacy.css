@@ -5232,6 +5232,11 @@ p {
   margin: 0 16px 16px;
 }
 
+/* button, unlike legacy <a>, shrink-wraps with width:auto — fill the area inside the margins */
+button.popular-prod__link {
+  width: calc(100% - 32px);
+}
+
 .popular-brands__grid {
   display: -ms-grid;
   display: grid;
@@ -6868,6 +6873,10 @@ p {
     font-size: 18px;
     line-height: 136%;
     font-size: 18px;
+  }
+
+  button.popular-prod__link {
+    width: calc(100% - 16px);
   }
 
   .footer {
