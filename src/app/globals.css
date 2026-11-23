@@ -125,3 +125,31 @@
 }
 
 /* Все размеры, отступы и состояния элементов задаются в legacy.css. */
+
+/* Счётчик товаров в иконке корзины шапки. */
+.menu-middle__link--basket .basket-icon {
+  position: relative;
+  display: inline-block;
+}
+
+.menu-middle__link--basket .basket-count {
+  position: absolute;
+  top: -7px;
+  right: -11px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 9px;
+  background: var(--color-brand, #fcec41);
+  color: #171b24;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 18px;
+  text-align: center;
+}
+
+@media (max-width: 650px) {
+  .menu-middle__link--basket .basket-icon {
+    display: inline-block;
+  }
+}

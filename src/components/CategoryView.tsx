@@ -251,7 +251,7 @@ export default function CategoryView({
         const base = products[index % products.length];
         return {
           ...base,
-          id: 1000 + index,
+          id: 2000 + index,
           slug: `product-${(index % products.length) + 1}`,
           name: item.name,
           price: item.price,

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { cn } from "@/lib/utils";
+import { useCart } from "@/store/cart";
 import LegacyPicture from "./LegacyPicture";
 
 /** Иконка из legacy-спрайта (assets/img/icons/icons.svg -> /images/icons/icons.svg). */
@@ -67,6 +68,19 @@ export default function Header() {
   const [fixed, setFixed] = useState(false);
   const headerRef = useRef<HTMLElement | null>(null);
   const middleRef = useRef<HTMLDivElement | null>(null);
+
+  const items = useCart((state) => state.items);
+  const lastAdded = useCart((state) => state.lastAdded);
+  const [mounted, setMounted] = useState(false);
+  const cartCount = items.reduce((sum, item) => sum + item.quantity, 0);
+
+  // Корзина восстанавливается из localStorage только на клиенте.
+  useEffect(() => setMounted(true), []);
+
+  // Каждое добавление товара открывает popup с этим товаром.
+  useEffect(() => {
+    if (lastAdded) setAddBasketOpen(true);
+  }, [lastAdded]);
 
   // Resize-поведение legacy: до 900px поиск уезжает в header__adaptive-search,
   // до 650px элементы шапки собираются в мобильное меню.
@@ -252,7 +266,10 @@ export default function Header() {
 
   const basketLink = (
     <Link href="/cart" className="menu-middle__link menu-middle__link--basket" aria-label="Корзина покупок" onClick={closeMenu}>
-      <Icon id="basket24" />
+      <span className="basket-icon">
+        <Icon id="basket24" />
+        {mounted && cartCount > 0 && <span className="basket-count">{cartCount}</span>}
+      </span>
       <span>Корзина</span>
     </Link>
   );
@@ -260,6 +277,9 @@ export default function Header() {
   const filteredCities = cities.filter((item) =>
     item.toLowerCase().includes(cityQuery.trim().toLowerCase())
   );
+  const addedPrice = lastAdded
+    ? new Intl.NumberFormat("ru-RU").format(lastAdded.product.price)
+    : "";
 
   return (
     <>
@@ -565,28 +585,27 @@ export default function Header() {
             <div className="popup__window add-basket-popup">
               <p className="add-basket-popup__title popup-title main-title">Товар добавлен в корзину</p>
               <div className="add-basket-popup__grid">
-                <section className="add-basket-popup__item horizontal-product">
-                  <div className="horizontal-product__img-block">
-                    <LegacyPicture
-                      src="/images/temp/popups/add-basket-popup/product-1.webp"
-                      alt="Плита OSB-3 Kronospan 2500 х 1250 х 9 мм, хвойные породы - изображение"
-                    />
-                  </div>
-                  <h4 className="horizontal-product__name">
-                    Плита OSB-3 Kronospan 2500 х 1250 х 9 мм, хвойные породы
-                  </h4>
-                  <div className="horizontal-product__price currency">995</div>
-                  <div className="horizontal-product__quantity">2 шт.</div>
-                </section>
+                {lastAdded && (
+                  <section className="add-basket-popup__item horizontal-product">
+                    <div className="horizontal-product__img-block">
+                      <LegacyPicture
+                        src={lastAdded.product.image}
+                        alt={`${lastAdded.product.name} - изображение`}
+                      />
+                    </div>
+                    <h4 className="horizontal-product__name">{lastAdded.product.name}</h4>
+                    <div className="horizontal-product__price currency">{addedPrice}</div>
+                    <div className="horizontal-product__quantity">
+                      {lastAdded.quantity} {lastAdded.product.unit}
+                    </div>
+                  </section>
+                )}
               </div>
               <div className="add-basket-popup__btns-block">
                 <Link
-                  href="#"
+                  href="/cart"
                   className="add-basket-popup__link main-btn main-btn--yellow"
-                  onClick={(event) => {
-                    event.preventDefault();
-                    setAddBasketOpen(false);
-                  }}
+                  onClick={() => setAddBasketOpen(false)}
                 >
                   Перейти в корзину
                 </Link>

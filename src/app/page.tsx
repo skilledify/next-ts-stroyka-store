@@ -4,6 +4,7 @@ import Link from "next/link";
 import HeroSlider from "@/components/HeroSlider";
 import ReviewsSlider from "@/components/ReviewsSlider";
 import LegacyPicture from "@/components/LegacyPicture";
+import AddToCartButton from "@/components/AddToCartButton";
 import {
   legacyPromotions,
   legacyPopularCategories,
@@ -11,7 +12,6 @@ import {
   legacyPopularBrands,
 } from "@/lib/legacy-data";
 import type { Product } from "@/lib/types";
-import { useCart } from "@/store/cart";
 
 // Соответствие категорий legacy существующим страницам каталога.
 const legacyCategorySlugs = [
@@ -47,15 +47,6 @@ function legacyProduct(index: number, name: string, price: string, image: string
     description: "",
     specs: [],
   };
-}
-
-function AddToCartButton({ product, className }: { product: Product; className: string }) {
-  const addItem = useCart((state) => state.addItem);
-  return (
-    <button type="button" className={className} onClick={() => addItem(product)}>
-      В корзину
-    </button>
-  );
 }
 
 function MoreButton({ href, label, dataDt }: { href: string; label: string; dataDt: string }) {

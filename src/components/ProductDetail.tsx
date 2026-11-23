@@ -9,7 +9,7 @@ import ProductGallery from "./ProductGallery";
 import ProductCard from "./ProductCard";
 
 const popularProducts: Product[] = legacyPopularProducts.slice(0, 4).map((item, index) => ({
-  id: 2000 + index,
+  id: 3000 + index,
   slug: `product-${(index % 35) + 1}`,
   name: item.name,
   category: "building-materials",
