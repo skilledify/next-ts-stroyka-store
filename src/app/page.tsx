@@ -159,7 +159,7 @@ export default function HomePage() {
                   <div className="popular-prod__link-block">
                     <AddToCartButton
                       product={legacyProduct(100 + index, item.name, item.price, item.image)}
-                      className="popular-prod__link popular-prod__link--full main-btn main-btn--yellow"
+                      className="popular-prod__link main-btn main-btn--yellow"
                     />
                   </div>
                 </li>

@@ -5232,11 +5232,6 @@ p {
   margin: 0 16px 16px;
 }
 
-.popular-prod__link.popular-prod__link--full {
-  width: 100%;
-  margin: 0;
-}
-
 .popular-brands__grid {
   display: -ms-grid;
   display: grid;
