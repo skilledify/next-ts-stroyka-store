@@ -1,37 +1,37 @@
-# СтройкаСтор — интернет-магазин строительных материалов
+# 🏗️ СтройкаСтор — интернет-магазин строительных материалов
 
-Современная переработка статического HTML-магазина на **Next.js (App Router) + TypeScript + Tailwind CSS v4 + Swiper.js**.
+🚀 Современная переработка статического HTML-магазина на **Next.js (App Router) + TypeScript + Tailwind CSS v4 + Swiper.js**.
 
-## Стек
+## 🧰 Стек
 
 | Технология | Назначение |
 |---|---|
-| Next.js 15 (App Router) | SSR/SSG, роутинг, метаданные, SEO |
-| TypeScript | Типобезопасность |
-| Tailwind CSS v4 | Стили и дизайн-токены (`@theme`) |
-| Swiper.js | Слайдеры: hero, товары, отзывы, галерея товара |
-| Zustand | Состояние корзины с сохранением в localStorage |
-| React Hook Form + Zod | Валидация форм |
-| Lucide React | Иконки |
-| clsx + tailwind-merge | Условные классы |
+| ⚛️ Next.js 15 (App Router) | SSR/SSG, роутинг, метаданные, SEO |
+| 🔷 TypeScript | Типобезопасность |
+| 🎨 Tailwind CSS v4 | Стили и дизайн-токены (`@theme`) |
+| 🎠 Swiper.js | Слайдеры: hero, товары, отзывы, галерея товара |
+| 🛒 Zustand | Состояние корзины с сохранением в localStorage |
+| 📝 React Hook Form + Zod | Валидация форм |
+| ✨ Lucide React | Иконки |
+| 🧩 clsx + tailwind-merge | Условные классы |
 
-## Локальный запуск
+## 💻 Локальный запуск
 
 ```bash
 npm install
 npm run dev
 ```
 
-Откройте [http://localhost:3000](http://localhost:3000).
+🌐 Откройте [http://localhost:3000](http://localhost:3000).
 
-## Скрипты
+## 📜 Скрипты
 
-- `npm run dev` — режим разработки
-- `npm run build` — production-сборка
-- `npm run start` — запуск production-сборки
-- `npm run typecheck` — проверка типов
+- 🛠️ `npm run dev` — режим разработки
+- 🏗️ `npm run build` — production-сборка
+- 🚀 `npm run start` — запуск production-сборки
+- ✅ `npm run typecheck` — проверка типов
 
-## Структура
+## 📁 Структура
 
 ```
 src/
@@ -53,9 +53,9 @@ public/
 └── fonts/                # шрифты Manrope
 ```
 
-## Деплой
+## 🚀 Деплой
 
-### GitHub
+### 🐙 GitHub
 
 ```bash
 git init
@@ -66,17 +66,17 @@ git remote add origin https://github.com/<USER>/<REPO>.git
 git push -u origin main
 ```
 
-### Vercel
+### ▲ Vercel
 
-1. Импортируйте репозиторий на [vercel.com/new](https://vercel.com/new).
-2. Framework Preset определится автоматически (Next.js).
-3. Команды сборки: `npm run build`, Output Directory: `.next`.
-4. Добавьте переменные окружения при необходимости (см. `.env.example`).
-5. Нажмите **Deploy**.
+1. 📥 Импортируйте репозиторий на [vercel.com/new](https://vercel.com/new).
+2. ⚙️ Framework Preset определится автоматически (Next.js).
+3. 🔨 Команды сборки: `npm run build`, Output Directory: `.next`.
+4. 🔐 Добавьте переменные окружения при необходимости (см. `.env.example`).
+5. 🎉 Нажмите **Deploy**.
 
-Благодаря статической генерации (`generateStaticParams`) страницы категорий и товаров отдаются как статичные.
+⚡ Благодаря статической генерации (`generateStaticParams`) страницы категорий и товаров отдаются как статичные.
 
-## Заметки
+## 📌 Заметки
 
-- Данные магазина (товары, категории, бренды, отзывы, заказы) находятся в `src/lib/data.ts` — их легко заменить на реальный API.
-- Ассеты перенесены из оригинального проекта в `public/`.
+- 📦 Данные магазина (товары, категории, бренды, отзывы, заказы) находятся в `src/lib/data.ts` — их легко заменить на реальный API.
+- 🖼️ Ассеты перенесены из оригинального проекта в `public/`.
