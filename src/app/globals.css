@@ -133,6 +133,8 @@
 }
 
 .menu-middle__link--basket .basket-count {
+  /* legacy.css на ≤650px скрывает все span внутри корзины — явно возвращаем бейдж. */
+  display: block;
   position: absolute;
   top: -7px;
   right: -11px;
