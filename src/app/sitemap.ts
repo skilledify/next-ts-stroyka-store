@@ -1,7 +1,8 @@
 import type { MetadataRoute } from "next";
 import { brands, categories, products } from "@/lib/data";
+import { siteUrl } from "@/lib/site-url";
 
-const baseUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://stroykastore.vercel.app";
+const baseUrl = siteUrl;
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages = ["", "/catalog", "/brands", "/cart", "/orders", "/account", "/delivery", "/payment", "/return", "/documentation", "/contacts", "/application-accepted"];

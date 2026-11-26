@@ -68,16 +68,25 @@ git push -u origin main
 
 ### ▲ Vercel
 
-1. 📥 Импортируйте репозиторий на [vercel.com/new](https://vercel.com/new).
-2. ⚙️ Framework Preset определится автоматически (Next.js).
-3. 🔨 Команды сборки: `npm run build`, Output Directory: `.next`.
-4. 🔐 Добавьте переменные окружения при необходимости (см. `.env.example`).
-5. 🎉 Нажмите **Deploy**.
+1. 📥 Зайдите в [vercel.com/new](https://vercel.com/new) → **Import Git Repository** → выберите GitHub и репозиторий.
+2. ⚙️ Framework Preset определится как **Next.js**. Настройки сборки заданы в `vercel.json`:
+   - Build command: `npm run build`
+   - Output Directory: `.next`
+   - Node.js: `22` (дублируется в `.nvmrc` и `engines` в `package.json`)
+3. 🔐 В **Environment Variables** добавьте при необходимости:
+   - `NEXT_PUBLIC_SITE_URL` — публичный URL (например, `https://stroykastore.ru`). Если не задавать, во время сборки используются системные переменные Vercel `VERCEL_PROJECT_PRODUCTION_URL` / `VERCEL_URL`.
+   - `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY` — ключ для карты на странице контактов.
+4. 🎉 Нажмите **Deploy**.
 
-⚡ Благодаря статической генерации (`generateStaticParams`) страницы категорий и товаров отдаются как статичные.
+После первого деплоя можно привязать кастомный домен в **Settings → Domains** и заново задеплоить (`Deployments → Redeploy`), чтобы `sitemap.xml`, `robots.txt` и метаданные подхватили новый адрес.
+
+⚡ Благодаря статической генерации (`generateStaticParams`) страницы категорий и товаров отдаются как статичные и кэшируются на Edge Network Vercel.
+
+💡 Переменные с префиксом `NEXT_PUBLIC_` вшиваются в сборку, поэтому после их изменения нужен **Redeploy** (при желании с очисткой кэша).
 
 ## 📌 Заметки
 
 - 📦 Данные магазина (товары, категории, бренды, отзывы, заказы) находятся в `src/lib/data.ts` — их легко заменить на реальный API.
 - 🖼️ Ассеты перенесены из оригинального проекта в `public/`.
 - 🗄️ Папка `legacy/` — архив исходной статической вёрстки. Она остаётся в репозитории, но исключена из сборки (`outputFileTracingExcludes`), проверки типов (`tsconfig.json`) и деплоя (`.vercelignore`).
+- 🌐 Адрес сайта для SEO читается из `NEXT_PUBLIC_SITE_URL` → `VERCEL_PROJECT_PRODUCTION_URL` / `VERCEL_URL` → `http://localhost:3000` (`src/lib/site-url.ts`).

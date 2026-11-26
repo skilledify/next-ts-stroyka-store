@@ -3,9 +3,10 @@ import "./globals.css";
 import "./legacy.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { siteUrl } from "@/lib/site-url";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://stroykastore.vercel.app"),
+  metadataBase: new URL(siteUrl),
   title: {
     default: "СтройкаСтор — интернет-магазин строительных материалов",
     template: "%s — СтройкаСтор",
