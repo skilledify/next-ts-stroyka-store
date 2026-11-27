@@ -53,36 +53,7 @@ public/
 └── fonts/                # шрифты Manrope
 ```
 
-## 🚀 Деплой
 
-### 🐙 GitHub
-
-```bash
-git init
-git add .
-git commit -m "Initial commit"
-git branch -M main
-git remote add origin https://github.com/<USER>/<REPO>.git
-git push -u origin main
-```
-
-### ▲ Vercel
-
-1. 📥 Зайдите в [vercel.com/new](https://vercel.com/new) → **Import Git Repository** → выберите GitHub и репозиторий.
-2. ⚙️ Framework Preset определится как **Next.js**. Настройки сборки заданы в `vercel.json`:
-   - Build command: `npm run build`
-   - Output Directory: `.next`
-   - Node.js: `22` (дублируется в `.nvmrc` и `engines` в `package.json`)
-3. 🔐 В **Environment Variables** добавьте при необходимости:
-   - `NEXT_PUBLIC_SITE_URL` — публичный URL (например, `https://stroykastore.ru`). Если не задавать, во время сборки используются системные переменные Vercel `VERCEL_PROJECT_PRODUCTION_URL` / `VERCEL_URL`.
-   - `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY` — ключ для карты на странице контактов.
-4. 🎉 Нажмите **Deploy**.
-
-После первого деплоя можно привязать кастомный домен в **Settings → Domains** и заново задеплоить (`Deployments → Redeploy`), чтобы `sitemap.xml`, `robots.txt` и метаданные подхватили новый адрес.
-
-⚡ Благодаря статической генерации (`generateStaticParams`) страницы категорий и товаров отдаются как статичные и кэшируются на Edge Network Vercel.
-
-💡 Переменные с префиксом `NEXT_PUBLIC_` вшиваются в сборку, поэтому после их изменения нужен **Redeploy** (при желании с очисткой кэша).
 
 ## 📌 Заметки
 
