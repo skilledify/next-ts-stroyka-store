@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useCart } from "@/store/cart";
-import LegacyPicture from "./LegacyPicture";
+import Picture from "./Picture";
 
 const PRODUCT_CODE = "34078988-0047";
 
@@ -54,7 +54,7 @@ export default function CartView() {
               items.map((item, index) => (
                 <li className="cart-section__item cart-item" key={item.product.id}>
                   <div className="cart-item__img-block">
-                    <LegacyPicture
+                    <Picture
                       src={item.product.image}
                       alt={item.product.name}
                       imgClassName="order-item__img"

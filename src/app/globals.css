@@ -124,7 +124,7 @@
   overflow: hidden;
 }
 
-/* Все размеры, отступы и состояния элементов задаются в legacy.css. */
+/* Все размеры, отступы и состояния элементов задаются в site.css. */
 
 /* Счётчик товаров в иконке корзины шапки. */
 .menu-middle__link--basket .basket-icon {
@@ -133,7 +133,7 @@
 }
 
 .menu-middle__link--basket .basket-count {
-  /* legacy.css на ≤650px скрывает все span внутри корзины — явно возвращаем бейдж. */
+  /* site.css на ≤650px скрывает все span внутри корзины — явно возвращаем бейдж. */
   display: block;
   position: absolute;
   top: -7px;

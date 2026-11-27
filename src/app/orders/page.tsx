@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHero } from "@/components/ui";
-import LegacyPicture from "@/components/LegacyPicture";
+import Picture from "@/components/Picture";
 import { orders } from "@/lib/data";
 
 export const metadata: Metadata = { title: "Заказы" };
@@ -35,7 +35,7 @@ export default function OrdersPage() {
               <li className="orders-section__item order-item" key={`${order.id}-${index}`}>
                 <ul className="order-item__info">
                   <li className="order-item__img-block">
-                    <LegacyPicture src={PRODUCT_IMAGE} alt="" imgClassName="order-item__img" />
+                    <Picture src={PRODUCT_IMAGE} alt="" imgClassName="order-item__img" />
                   </li>
                   <li className="order-item__product-info">
                     <Link href="/catalog" className="order-item__product-name">

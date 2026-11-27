@@ -2,10 +2,10 @@
 
 import Link from "next/link";
 import type { Product } from "@/lib/types";
-import LegacyPicture from "./LegacyPicture";
+import Picture from "./Picture";
 import AddToCartButton from "./AddToCartButton";
 
-/** Карточка товара в точности как legacy .product-item. */
+/** Карточка товара .product-item. */
 export default function ProductCard({
   product,
   className = "",
@@ -16,7 +16,7 @@ export default function ProductCard({
   return (
     <li className={`product-item${className ? ` ${className}` : ""}`}>
       <Link href={`/product/${product.slug}`} className="product-item__img-block">
-        <LegacyPicture src={product.image} alt={`Изображение - ${product.name}`} />
+        <Picture src={product.image} alt={`Изображение - ${product.name}`} />
       </Link>
       <Link href={`/product/${product.slug}`} className="product-item__name three-rows-dots">
         {product.name}

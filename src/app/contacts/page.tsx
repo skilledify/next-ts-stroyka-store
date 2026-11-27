@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/ui";
-import LegacyPicture from "@/components/LegacyPicture";
+import Picture from "@/components/Picture";
 
 export const metadata: Metadata = { title: "Контакты" };
 
@@ -16,7 +16,7 @@ export default function ContactsPage() {
           <div className="map-section__inner">
             <h1 className="map-section__title page-title">Контакты</h1>
             <div className="map-section__map" id="map" style={{ position: "relative" }}>
-              <LegacyPicture
+              <Picture
                 src="/images/temp/contacts-page/map.webp"
                 alt="Карта"
                 imgProps={{ style: { position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" } }}

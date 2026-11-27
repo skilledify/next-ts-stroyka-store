@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import LegacyPicture from "./LegacyPicture";
-import { legacyPopularBrands } from "@/lib/legacy-data";
+import Picture from "./Picture";
+import { homeBrands } from "@/lib/home-data";
 
 type BrandLink = { name: string; aria?: string };
 type BrandGroup = { letter: string; label: string; items: BrandLink[] };
@@ -417,9 +417,9 @@ export default function BrandsView() {
               </Link>
             </div>
             <div className="popular-brands__grid">
-              {legacyPopularBrands.map((brand, index) => (
+              {homeBrands.map((brand, index) => (
                 <Link href="#" className="popular-brands__item brand-item" key={`${brand.name}-${index}`}>
-                  <LegacyPicture src={brand.image} alt={brand.name} />
+                  <Picture src={brand.image} alt={brand.name} />
                 </Link>
               ))}
             </div>

@@ -4,10 +4,10 @@ import { useRef, useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import type { Swiper as SwiperType } from "swiper";
 import type { Product } from "@/lib/types";
-import LegacyPicture from "./LegacyPicture";
+import Picture from "./Picture";
 
 /**
- * Галерея товара. В legacy на странице товара один блок .product-card__img-block;
+ * Галерея товара. На странице товара один блок .product-card__img-block;
  * перелистывание реализовано поверх него без добавления видимых контрольных элементов.
  */
 export default function ProductGallery({ product }: { product: Product }) {
@@ -44,7 +44,7 @@ export default function ProductGallery({ product }: { product: Product }) {
                 if (event.key === "Enter" || event.key === " ") swiperRef.current?.slideNext();
               }}
             >
-              <LegacyPicture src={src} alt={`${product.name} — изображение ${index + 1}`} />
+              <Picture src={src} alt={`${product.name} — изображение ${index + 1}`} />
             </div>
           </SwiperSlide>
         ))}

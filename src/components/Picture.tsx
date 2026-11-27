@@ -1,7 +1,7 @@
 import type { ImgHTMLAttributes, ReactNode } from "react";
 
-/** Возвращает путь к jpg/png-версии картинки из legacy (webp — основная версия). */
-export function legacySrc(webp: string): string {
+/** Возвращает путь к jpg/png-версии картинки (webp — основная версия). */
+export function pictureSrc(webp: string): string {
   if (webp.startsWith("/images/icons/")) return webp.replace(/\.webp$/, ".png");
   if (webp.includes("/temp/index/pop-")) return webp.replace(/\.webp$/, ".png");
   if (webp.includes("/catalog-page/") && !webp.includes("hero-bg")) {
@@ -10,7 +10,7 @@ export function legacySrc(webp: string): string {
   return webp.replace(/\.webp$/, ".jpg");
 }
 
-type LegacyPictureProps = {
+type PictureProps = {
   src: string;
   alt: string;
   className?: string;
@@ -19,19 +19,19 @@ type LegacyPictureProps = {
   children?: ReactNode;
 };
 
-/** <picture> в точности как в legacy: source webp + img jpg/png. */
-export default function LegacyPicture({
+/** <picture>: source webp + img jpg/png. */
+export default function Picture({
   src,
   alt,
   className,
   imgClassName,
   imgProps,
   children,
-}: LegacyPictureProps) {
+}: PictureProps) {
   return (
     <picture className={className}>
       <source srcSet={src} type="image/webp" />
-      <img src={legacySrc(src)} alt={alt} className={imgClassName} loading="lazy" {...imgProps} />
+      <img src={pictureSrc(src)} alt={alt} className={imgClassName} loading="lazy" {...imgProps} />
       {children}
     </picture>
   );

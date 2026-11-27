@@ -1,6 +1,6 @@
 # 🏗️ СтройкаСтор — интернет-магазин строительных материалов
 
-🚀 Современная переработка статического HTML-магазина на **Next.js (App Router) + TypeScript + Tailwind CSS v4 + Swiper.js**.
+🚀 Современный интернет-магазин на **Next.js (App Router) + TypeScript + Tailwind CSS v4 + Swiper.js**.
 
 ## 🧰 Стек
 
@@ -87,6 +87,4 @@ git push -u origin main
 ## 📌 Заметки
 
 - 📦 Данные магазина (товары, категории, бренды, отзывы, заказы) находятся в `src/lib/data.ts` — их легко заменить на реальный API.
-- 🖼️ Ассеты перенесены из оригинального проекта в `public/`.
-- 🗄️ Папка `legacy/` — архив исходной статической вёрстки. Она остаётся в репозитории, но исключена из сборки (`outputFileTracingExcludes`), проверки типов (`tsconfig.json`) и деплоя (`.vercelignore`).
 - 🌐 Адрес сайта для SEO читается из `NEXT_PUBLIC_SITE_URL` → `VERCEL_PROJECT_PRODUCTION_URL` / `VERCEL_URL` → `http://localhost:3000` (`src/lib/site-url.ts`).

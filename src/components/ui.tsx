@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
-import { legacySrc } from "./LegacyPicture";
+import { pictureSrc } from "./Picture";
 
 type Crumb = { label: string; href?: string };
 
@@ -38,7 +38,7 @@ export function PageHero({
       <div className="large-container">
         <div
           className="page-hero__inner"
-          style={image ? { backgroundImage: `url('${legacySrc(image)}')` } : undefined}
+          style={image ? { backgroundImage: `url('${pictureSrc(image)}')` } : undefined}
         >
           <div className="container">
             <div className="page-hero__body">

@@ -4,12 +4,12 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import type { Category, Product } from "@/lib/types";
 import { brands, products } from "@/lib/data";
-import LegacyPicture from "./LegacyPicture";
+import Picture from "./Picture";
 import ProductCard from "./ProductCard";
 import { Breadcrumbs } from "./ui";
 
 /* -------------------------------------------------------------------------- */
-/* Каталог (legacy catalog-page.html)                                         */
+/* Каталог                                                                    */
 /* -------------------------------------------------------------------------- */
 
 const CATALOG_BRANDS: [string, string][] = [
@@ -152,7 +152,7 @@ export function CatalogSection() {
                     <dl className="product-catalog__item-column">
                       <dt className="product-catalog__item-header">
                         <span>{name}</span>
-                        <LegacyPicture src={`/images/catalog-page/${image}.webp`} alt="" />
+                        <Picture src={`/images/catalog-page/${image}.webp`} alt="" />
                       </dt>
                       <dd>
                         <ul className="product-catalog__item-list">
@@ -183,10 +183,10 @@ export function CatalogSection() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Категория (legacy category-page.html)                                      */
+/* Категория                                                                  */
 /* -------------------------------------------------------------------------- */
 
-const LEGACY_PRODUCTS: { n: number; name: string; price: number }[] = [
+const CATEGORY_PRODUCTS: { n: number; name: string; price: number }[] = [
   { n: 1, name: "Шпатлевка масляно-клеевая 3кг Л-С", price: 212 },
   { n: 2, name: "Штукатурка цементная толстослойная PLITONIT Т1+ 25 кг", price: 349 },
   { n: 3, name: "Штукатурка гипсовая Волма Слой, 5 кг", price: 229 },
@@ -247,7 +247,7 @@ export default function CategoryView({
 
   const catalogProducts = useMemo<Product[]>(
     () =>
-      LEGACY_PRODUCTS.map((item, index) => {
+      CATEGORY_PRODUCTS.map((item, index) => {
         const base = products[index % products.length];
         return {
           ...base,

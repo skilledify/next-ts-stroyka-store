@@ -6,7 +6,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { CheckCircle2 } from "lucide-react";
 import { useState } from "react";
-import LegacyPicture from "./LegacyPicture";
+import Picture from "./Picture";
 
 const contactSchema = z.object({
   name: z.string().min(2, "Введите имя"),
@@ -146,7 +146,7 @@ export function CheckoutForm({ total }: { total: number }) {
   );
 }
 
-/* ---------- Формы в стиле legacy (личный кабинет / доставка и оплата) ---------- */
+/* ---------- Формы (личный кабинет / доставка и оплата) ---------- */
 
 const accountFields: {
   name: string;
@@ -403,7 +403,7 @@ export function PaymentContent() {
                 {paymentLogos.map((logo) => (
                   <li key={logo.name}>
                     <a href="#" target="_blank" aria-label={logo.name}>
-                      <LegacyPicture src={logo.image} alt="" />
+                      <Picture src={logo.image} alt="" />
                     </a>
                   </li>
                 ))}

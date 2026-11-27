@@ -4,9 +4,9 @@ import Link from "next/link";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { cn } from "@/lib/utils";
 import { useCart } from "@/store/cart";
-import LegacyPicture from "./LegacyPicture";
+import Picture from "./Picture";
 
-/** Иконка из legacy-спрайта (assets/img/icons/icons.svg -> /images/icons/icons.svg). */
+/** Иконка из спрайта /images/icons/icons.svg. */
 function Icon({ id, className }: { id: string; className?: string }) {
   return (
     <svg className={className}>
@@ -82,7 +82,7 @@ export default function Header() {
     if (lastAdded) setAddBasketOpen(true);
   }, [lastAdded]);
 
-  // Resize-поведение legacy: до 900px поиск уезжает в header__adaptive-search,
+  // Resize-поведение: до 900px поиск уезжает в header__adaptive-search,
   // до 650px элементы шапки собираются в мобильное меню.
   useEffect(() => {
     const mq650 = window.matchMedia("(max-width: 650px)");
@@ -100,7 +100,7 @@ export default function Header() {
     };
   }, []);
 
-  // Липкая средняя часть шапки (.header__middle._fixed) как в legacy main.js.
+  // Липкая средняя часть шапки (.header__middle._fixed).
   useEffect(() => {
     const onScroll = () => {
       const header = headerRef.current;
@@ -162,7 +162,7 @@ export default function Header() {
 
   const closeMenu = () => setMenuOpen(false);
 
-  // Закрытие по клику вне окна — поведение js-popup-area из legacy.
+  // Закрытие по клику вне окна — поведение js-popup-area.
   const closeOnOutsideClick = (event: MouseEvent<HTMLDivElement>, close: () => void) => {
     if (event.target === event.currentTarget) close();
   };
@@ -588,7 +588,7 @@ export default function Header() {
                 {lastAdded && (
                   <section className="add-basket-popup__item horizontal-product">
                     <div className="horizontal-product__img-block">
-                      <LegacyPicture
+                      <Picture
                         src={lastAdded.product.image}
                         alt={`${lastAdded.product.name} - изображение`}
                       />

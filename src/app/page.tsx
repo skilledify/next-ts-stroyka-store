@@ -3,18 +3,18 @@
 import Link from "next/link";
 import HeroSlider from "@/components/HeroSlider";
 import ReviewsSlider from "@/components/ReviewsSlider";
-import LegacyPicture from "@/components/LegacyPicture";
+import Picture from "@/components/Picture";
 import AddToCartButton from "@/components/AddToCartButton";
 import {
-  legacyPromotions,
-  legacyPopularCategories,
-  legacyPopularProducts,
-  legacyPopularBrands,
-} from "@/lib/legacy-data";
+  homePromotions,
+  homeCategories,
+  homeProducts,
+  homeBrands,
+} from "@/lib/home-data";
 import type { Product } from "@/lib/types";
 
-// Соответствие категорий legacy существующим страницам каталога.
-const legacyCategorySlugs = [
+// Соответствие категорий существующим страницам каталога.
+const categorySlugs = [
   "plumbing", // Душевые
   "building-materials", // Пиломатериалы
   "floor-coverings", // Линолеум
@@ -29,7 +29,7 @@ const legacyCategorySlugs = [
   "wall-decoration", // Интерьер
 ];
 
-function legacyProduct(index: number, name: string, price: string, image: string, oldPrice?: string): Product {
+function makeProduct(index: number, name: string, price: string, image: string, oldPrice?: string): Product {
   return {
     id: 1000 + index,
     slug: `product-${(index % 35) + 1}`,
@@ -77,10 +77,10 @@ export default function HomePage() {
               <MoreButton href="/catalog" label="Все акции" dataDt="promotions__grid,after,600,max" />
             </div>
             <ul className="promotions__grid">
-              {legacyPromotions.map((promo, index) => (
+              {homePromotions.map((promo, index) => (
                 <li className="promotions__item product-promo" key={promo.name}>
                   <Link href={`/product/product-${index + 1}`} className="product-promo__img-block">
-                    <LegacyPicture
+                    <Picture
                       src={promo.image}
                       alt="изображение продукта"
                       imgClassName="product-promo__img"
@@ -97,7 +97,7 @@ export default function HomePage() {
                     <span className="product-promo__old-price currency">{promo.oldPrice}</span>
                   </span>
                   <AddToCartButton
-                    product={legacyProduct(index, promo.name, promo.price, promo.image, promo.oldPrice)}
+                    product={makeProduct(index, promo.name, promo.price, promo.image, promo.oldPrice)}
                     className="product-promo__add main-btn main-btn--yellow"
                   />
                 </li>
@@ -115,13 +115,13 @@ export default function HomePage() {
               <MoreButton href="/catalog" label="Все категории" dataDt="popular-cat__grid,after,600,max" />
             </div>
             <div className="popular-cat__grid">
-              {legacyPopularCategories.map((category, index) => (
+              {homeCategories.map((category, index) => (
                 <Link
                   key={category.name}
-                  href={`/category/${legacyCategorySlugs[index]}`}
+                  href={`/category/${categorySlugs[index]}`}
                   className="popular-cat__item popular-cat-link"
                 >
-                  <LegacyPicture src={category.image} alt={`${category.name} - фоновое изображение`} />
+                  <Picture src={category.image} alt={`${category.name} - фоновое изображение`} />
                   <p className="popular-cat-link__name">{category.name}</p>
                 </Link>
               ))}
@@ -138,10 +138,10 @@ export default function HomePage() {
               <MoreButton href="/catalog" label="Все категории" dataDt="popular-prod__grid,after,600,max" />
             </div>
             <ul className="popular-prod__grid">
-              {legacyPopularProducts.map((item, index) => (
+              {homeProducts.map((item, index) => (
                 <li className="popular-prod__item product-item" key={item.name}>
                   <Link href={`/product/product-${index + 1}`} className="product-item__img-block">
-                    <LegacyPicture src={item.image} alt={`Изображение - ${item.name}`} />
+                    <Picture src={item.image} alt={`Изображение - ${item.name}`} />
                   </Link>
                   <Link href={`/product/product-${index + 1}`} className="product-item__name three-rows-dots">
                     {item.name}
@@ -149,7 +149,7 @@ export default function HomePage() {
                   <div className="product-item__price currency">{item.price}</div>
                   <div className="popular-prod__link-block">
                     <AddToCartButton
-                      product={legacyProduct(100 + index, item.name, item.price, item.image)}
+                      product={makeProduct(100 + index, item.name, item.price, item.image)}
                       className="popular-prod__link main-btn main-btn--yellow"
                     />
                   </div>
@@ -168,9 +168,9 @@ export default function HomePage() {
               <MoreButton href="/brands" label="Все бренды" dataDt="popular-brands__grid,after,600,max" />
             </div>
             <div className="popular-brands__grid">
-              {legacyPopularBrands.map((brand) => (
+              {homeBrands.map((brand) => (
                 <Link key={brand.name} href="/brands" className="popular-brands__item brand-item">
-                  <LegacyPicture src={brand.image} alt={brand.name} />
+                  <Picture src={brand.image} alt={brand.name} />
                 </Link>
               ))}
             </div>

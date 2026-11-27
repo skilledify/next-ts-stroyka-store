@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, EffectFade, Navigation, Pagination } from "swiper/modules";
-import LegacyPicture from "@/components/LegacyPicture";
+import Picture from "@/components/Picture";
 import { heroSlides } from "@/lib/data";
 
 export default function HeroSlider() {
@@ -28,11 +28,11 @@ export default function HeroSlider() {
         >
           {heroSlides.map((slide, index) => {
             const titleWords = slide.title.split(" ");
-            // В legacy первое описание разбито переводом строки перед «и товары».
+            // Первое описание разбито переводом строки перед «и товары».
             const [descrFirst, descrRest] = slide.description.split(" и товары");
             return (
               <SwiperSlide key={index} className="hero-slider__slide hero-slide">
-                <LegacyPicture
+                <Picture
                   src={slide.image}
                   alt=""
                   imgClassName="hero-slide__bg-img"

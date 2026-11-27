@@ -2,13 +2,13 @@
 
 import { useState, type FormEvent } from "react";
 import type { Product } from "@/lib/types";
-import { legacyPopularProducts } from "@/lib/legacy-data";
+import { homeProducts } from "@/lib/home-data";
 import { useCart } from "@/store/cart";
 import { QuantityStepper } from "./ui";
 import ProductGallery from "./ProductGallery";
 import ProductCard from "./ProductCard";
 
-const popularProducts: Product[] = legacyPopularProducts.slice(0, 4).map((item, index) => ({
+const popularProducts: Product[] = homeProducts.slice(0, 4).map((item, index) => ({
   id: 3000 + index,
   slug: `product-${(index % 35) + 1}`,
   name: item.name,
@@ -25,7 +25,7 @@ const popularProducts: Product[] = legacyPopularProducts.slice(0, 4).map((item, 
   specs: [],
 }));
 
-/** Карточка товара страницы товара: точная структура legacy .product-card. */
+/** Карточка товара страницы товара: структура .product-card. */
 export default function ProductDetail({ product }: { product: Product }) {
   const [quantity, setQuantity] = useState(1);
   const [favorite, setFavorite] = useState(false);

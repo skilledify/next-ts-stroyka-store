@@ -1,13 +1,13 @@
-// Данные, скопированные из legacy/index.html — используются для 1:1 вёрстки главной страницы.
+// Данные для главной страницы.
 
-export const legacyPromotions = [
+export const homePromotions = [
   { image: "/images/temp/index/prom-1.webp", name: "Рубероид РКП-350 ТУ, размер материала 1 х 10 м (10м2, 1 рулон)", price: "449", oldPrice: "699", label: "−25%" },
   { image: "/images/temp/index/prom-2.webp", name: "Пена монтажная ТЕХНОНИКОЛЬ MASTER 65 профессиональная всесезонная", price: "495", oldPrice: "660", label: "−25%" },
   { image: "/images/temp/index/prom-3.webp", name: 'Сетка "Рабица" яч. 50х50/1,5х10 м-ОЦ', price: "1 499", oldPrice: "1 890", label: "−25%" },
   { image: "/images/temp/index/prom-4.webp", name: "Металлочерепица, цвет коричневый, 1.18 х 1.15 м", price: "769", oldPrice: "999", label: "−25%" },
 ];
 
-export const legacyPopularCategories = [
+export const homeCategories = [
   { image: "/images/temp/index/pop-1.webp", name: "Душевые" },
   { image: "/images/temp/index/pop-2.webp", name: "Пиломатериалы" },
   { image: "/images/temp/index/pop-3.webp", name: "Линолеум" },
@@ -22,7 +22,7 @@ export const legacyPopularCategories = [
   { image: "/images/temp/index/pop-12.webp", name: "Интерьер" },
 ];
 
-export const legacyPopularProducts = [
+export const homeProducts = [
   { image: "/images/temp/index/prod-1.webp", name: "Керамогранит Yasmin 598х185 коричневый C-YA4M112D", price: "899" },
   { image: "/images/temp/index/prod-2.webp", name: "Затирка для узких швов Ceresit СЕ 33, цвет белый, 2 кг", price: "275" },
   { image: "/images/temp/index/prod-3.webp", name: "Грунтовка Старатели 10л глубокого проникновения", price: "839" },
@@ -37,7 +37,7 @@ export const legacyPopularProducts = [
   { image: "/images/temp/index/prod-12.webp", name: "Клейкая лента металлизированная Изоспан FL 5х5000 см", price: "226" },
 ];
 
-export const legacyPopularBrands = [
+export const homeBrands = [
   { image: "/images/temp/index/brand-1.webp", name: "Бевер" },
   { image: "/images/temp/index/brand-2.webp", name: "Браер" },
   { image: "/images/temp/index/brand-3.webp", name: "Леонардо Стоун" },
@@ -52,7 +52,7 @@ export const legacyPopularBrands = [
   { image: "/images/temp/index/brand-12.webp", name: "Энгельс" },
 ];
 
-export const legacyReviews = [
+export const homeReviews = [
   { avatar: "/images/temp/index/avatar-1.webp", name: "Пётр", date: "21 марта 2022 г.", text: "Сегодня 10.03.2022 года, брал перфоратор в аренду в магазине по улице Дорожная. Продавец всё хорошо объяснил, показал и плюс остался бонус в ящике перфоратора это бур нужного мне диаметра, оставленным прежним арендатором. В общем повесил телевизор, где надо было просверлить 4 отверстия, всего за 100 ₽" },
   { avatar: "/images/temp/index/avatar-2.webp", name: "Анна", date: "21 марта 2023 г.", text: "Живу в п.Володарский МО, очень были рады открытию магазина СтройкаСтор. Хорошие сотрудники, но особенно хочется отметить работу Алексея за его помощь в решении проблем, очень квалифицированные рекомендации по подбору строительных материалов для ремонта. Хороший ассортимент" },
   { avatar: "/images/temp/index/avatar-3.webp", name: "Дмитрий", date: "18 марта 2023 г.", text: "Данный магазин целиком и полностью оправдал все мои ожидания. Тут мне удалось найти апсалютно все нужные мне материалы для отделочных работ и в нужном количестве. С доставкой тоже получилось всё удобно. привезли всё в заказанном количестве и в отличном состоянии." },

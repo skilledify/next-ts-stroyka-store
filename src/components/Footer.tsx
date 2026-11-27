@@ -1,5 +1,5 @@
 import Link from "next/link";
-import LegacyPicture from "./LegacyPicture";
+import Picture from "./Picture";
 
 const links = [
   { label: "Личный кабинет", href: "/account" },
@@ -47,25 +47,25 @@ export default function Footer() {
         <div className="footer__bottom">
           <p className="footer__copy">© СтройкаСтор</p>
           <div className="footer__pay">
-            <LegacyPicture
+            <Picture
               src="/images/icons/visa.webp"
               alt="Виза"
               imgClassName="visa"
               imgProps={{ src: "/images/icons/visa.png" }}
             />
-            <LegacyPicture
+            <Picture
               src="/images/icons/mastercard.webp"
               alt="Мастеркард"
               imgClassName="mastercard"
               imgProps={{ src: "/images/icons/mastercard.png" }}
             />
-            <LegacyPicture
+            <Picture
               src="/images/icons/maestro.webp"
               alt="Маэстро"
               imgClassName="maestro"
               imgProps={{ src: "/images/icons/maestro.png" }}
             />
-            <LegacyPicture
+            <Picture
               src="/images/icons/mir.webp"
               alt="Мир"
               imgClassName="mir"
